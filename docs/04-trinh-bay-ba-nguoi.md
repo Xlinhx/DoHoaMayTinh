@@ -6,10 +6,10 @@ Có. Người 1 giải thích dữ liệu và vị trí; người 2 biến dữ 
 
 Cần tinh chỉnh bốn điểm:
 
-1. Bộ slide thuyết trình chính thức nằm tại [slides/README.md](../slides/README.md) (`01–07` Người 1 · `08–14` Người 2 · `15–18` Người 3, hoặc chia `7–6–5` khi dời Slide 14 sang Người 3).
-2. Gọi đúng **Blinn–Phong**, giải thích halfway vector `H = normalize(L + V)` trong `shaders/lit.frag`.
+1. Bộ slide thuyết trình chính thức gồm **17 slide** nằm tại [slides/README.md](../slides/README.md), chia cân `6 – 5 – 6` (`01–06` Người 1 · `07–11` Người 2 · `12–17` Người 3) kèm **Speaker Notes** vừa khung Presenter View (`Alt+F5`) trên từng slide.
+2. Gọi đúng **Blinn–Phong**, giải thích halfway vector `H = normalize(L + V)` và so sánh 3 vật liệu (Kim loại / Nhựa / Vải) trong `shaders/lit.frag`.
 3. Bézier 2 đoạn và quét 25 vòng dựng ngón gắp được **tự tính trực tiếp bằng C++** trong [ProceduralModel.cpp](../src/model/ProceduralModel.cpp) lúc khởi tạo (không còn dùng GLB xuất từ Blender).
-4. Hai thuật toán 2D (Bresenham, Cohen–Sutherland) chưa tích hợp vào runtime và được ghi rõ ở mục giới hạn kỹ thuật trên Slide 18.
+4. Hai thuật toán 2D (Bresenham, Cohen–Sutherland) được trình bày nguyên lý và ví dụ cụ thể trên **Slide 16**, đồng thời ghi rõ chưa tích hợp vào runtime 3D trên cả Slide 16 và Slide 17.
 
 ## 4.2. Phân thời gian để không lệch tải
 
@@ -27,7 +27,7 @@ Mở sẵn các file `core.cpp`, `ProceduralModel.cpp`, `lit.vert`, `lit.frag`, 
 
 ## 4.4. Mở đầu chung — khoảng một phút
 
-Giới thiệu sản phẩm bằng một việc người chơi làm được: “Người chơi điều khiển càng trong một máy gắp 3D. Chương trình giữ tám vật phẩm có danh tính riêng, chạy được lượt trúng, hụt và chơi lại.” Nói rõ nền tảng C++17/OpenGL 3.3 Core, mô hình nguồn Blender, chuyển động/quy tắc gắp có kiểm soát.
+Giới thiệu sản phẩm bằng một việc người chơi làm được: “Người chơi điều khiển càng trong một máy gắp 3D. Chương trình giữ tám vật phẩm có danh tính riêng, chạy được lượt trúng, hụt và chơi lại.” Nói rõ nền tảng C++17/OpenGL 3.3 Core, hình học tự sinh bằng mã nguồn (`ProceduralModel`), chuyển động/quy tắc gắp có kiểm soát.
 
 Sau đó giao câu hỏi cho ba phần: máy được tạo/đặt ở đâu; từ đó dựng thành ảnh thế nào; và chi tiết/kính/lượt chơi được xử lý ra sao. Không cần liệt kê mọi thư viện ngay trong lời mở đầu.
 
@@ -67,15 +67,13 @@ Câu nối: “Fragment đã có màu và độ sâu; người 3 sẽ giải th�
 
 ## 4.8. Các câu hỏi cần tự trả lời được
 
-**Vì sao không dựng toàn bộ máy bằng C++?** Hình học authoring trong Blender giúp giữ đúng thiết kế, runtime tự quản transform, game và render. Nhóm phải phân định phần modeling với phần thuật toán lập trình, không nhận toàn bộ Blender là engine tự viết.
+**Hình học trong máy được dựng như thế nào?** Toàn bộ lưới khung tủ, ray, 8 viên nhộng và 3 ngón gắp Bézier được tự sinh trực tiếp trong C++ ([ProceduralModel.cpp](../src/model/ProceduralModel.cpp)) theo thông số [design-source.json](../assets/design/design-source.json) lúc khởi tạo, không dùng file `.glb` xuất từ Blender.
 
 **Ba ngón có phải ba mesh khác?** Dùng chung mesh ngón, khác hierarchy/azimuth và joint transform. Khác draw call không đồng nghĩa khác hình học.
 
 **Bắt vật phẩm bằng va chạm vật lý thật không?** Không. Chọn gần nhất theo anchor/radius/height, giữ offset, rơi đơn giản và guide trong chute. Có kiểm crossing aperture nhưng không có mô phỏng vải/ma sát hay contact solver.
 
-**Vì sao ảnh Blender đẹp khác OpenGL?** Renderer, tone mapping và ánh sáng khác. Geometry/ID được đối chiếu riêng; không dùng pixel-perfect shading làm bằng chứng hình học đúng.
-
-**Bézier và hai thuật toán 2D đã tự cài chưa?** Bézier dùng Blender để author mesh và xuất control points, không có CPU evaluator C++ riêng. Hai thuật toán 2D đang có bài học/giả mã, chưa có implementation trong game. Đây là câu cần trả lời thẳng, không lảng sang “GPU cũng rasterize/clip”.
+**Bézier và hai thuật toán 2D đã tự cài chưa?** Đường cong Bézier 2 đoạn và quét 25 vòng dựng ngón gắp đã tự cài bằng C++ trong `ProceduralModel.cpp`. Hai thuật toán 2D (Bresenham và Cohen–Sutherland) chỉ trình bày nguyên lý trên Slide 16 và tài liệu học tập, chưa tích hợp vào runtime 3D. Đây là câu cần trả lời thẳng, không lảng sang “GPU cũng rasterize/clip”.
 
 **Game dùng OpenGL hay thư viện làm hết?** Nhóm viết flow, adapter loader, scene/game/camera và shader/render passes. GLFW lo cửa sổ/context/input; GLM tính toán; TinyGLTF/stb giải mã asset; ImGui vẽ controls; GPU rasterize/depth/blend. Tên thư viện không thay cho hiểu thuật toán, nhưng dùng thư viện cũng không xóa phần nhóm tự thiết kế.
 

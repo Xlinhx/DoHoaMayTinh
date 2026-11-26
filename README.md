@@ -4,9 +4,9 @@ Máy gắp 3D C++17 / OpenGL 3.3 Core, tự sinh hình học trong C++ (`Procedu
 
 ## Slide thuyết trình
 
-- **File PowerPoint gốc (18 slide):** [slides/CLAW-LAB-Thuyet-trinh.pptx](slides/CLAW-LAB-Thuyet-trinh.pptx)
+- **File PowerPoint gốc (17 slide, có sẵn Speaker Notes):** [slides/CLAW-LAB-Thuyet-trinh.pptx](slides/CLAW-LAB-Thuyet-trinh.pptx)
 - **Bản PDF xem trực tiếp:** [slides/CLAW-LAB-Thuyet-trinh.pdf](slides/CLAW-LAB-Thuyet-trinh.pdf)
-- **Chi tiết phân công & ảnh xem trước:** [slides/README.md](slides/README.md)
+- **Chi tiết phân công (`6 – 5 – 6`) & ảnh xem trước:** [slides/README.md](slides/README.md)
 
 ## Học và trình bày theo ba người
 
@@ -16,7 +16,7 @@ Bắt đầu ở **[mục lục tài liệu](docs/README.md)**. Bộ bài giản
 2. [Camera/MVP, chiếu sáng, depth buffer và shadow mapping](docs/02-camera-chieu-sang-dung-hinh.md).
 3. [Texture, kính, hoạt hình và hai thuật toán 2D mở rộng](docs/03-texture-trong-suot-tuong-tac.md).
 
-Có [bài nhập môn](docs/00-bat-dau.md), [kịch bản trình bày ba người](docs/04-trinh-bay-ba-nguoi.md) và [hướng dẫn build/kiểm thử/bảo trì](docs/05-build-kiem-thu-bao-tri.md). Bézier được tạo trong Blender rồi xuất mesh; Bresenham/Cohen–Sutherland là phần học thêm, chưa có trong game. Docs chỉ rõ công thức, ví dụ, nguồn code và giới hạn.
+Có [bài nhập môn](docs/00-bat-dau.md), [kịch bản trình bày ba người](docs/04-trinh-bay-ba-nguoi.md) và [hướng dẫn build/kiểm thử/bảo trì](docs/05-build-kiem-thu-bao-tri.md). Toàn bộ lưới và ngón cong Bézier tự sinh trong C++ (`ProceduralModel.cpp`); Bresenham/Cohen–Sutherland là nguyên lý 2D nền tảng, chưa tích hợp vào runtime 3D. Docs chỉ rõ công thức, ví dụ, nguồn code và giới hạn.
 
 ## Chạy
 
